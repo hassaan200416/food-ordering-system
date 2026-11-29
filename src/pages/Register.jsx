@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 import toast from "react-hot-toast";
 import { UtensilsCrossed } from "lucide-react";
 
@@ -21,8 +21,9 @@ export default function Register() {
     if (!form.fullName.trim()) e.fullName = "Full name is required";
     if (!form.email.trim()) e.email = "Email is required";
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
-      e.email = "Please enter a valid email address";
+      e.email = "Please enter a valid email address.";
     if (!form.phone.trim()) e.phone = "Phone number is required";
+    else if (!/^\+?[0-9][0-9 ()-]{6,19}$/.test(form.phone.trim())) e.phone = "Enter a valid phone number.";
     if (!form.password) e.password = "Password is required";
     else if (form.password.length < 6)
       e.password = "Password must be at least 6 characters";
@@ -35,32 +36,39 @@ export default function Register() {
     setErrors(errs);
     if (Object.keys(errs).length > 0) return;
     setLoading(true);
-    const { error } = await signUp(
-      form.email,
+    const { error, alreadyRegistered, needsVerification } = await signUp(
+      form.email.trim(),
       form.password,
-      form.fullName,
-      form.phone,
+      form.fullName.trim(),
+      form.phone.trim(),
     );
-    if (error) {
-      if (error.message.includes("already registered"))
+    if (error || alreadyRegistered) {
+      if (alreadyRegistered || error.code === "user_already_exists" || error.message.includes("already registered"))
         setErrors({
           email:
             "This email is already registered. Please use a different email.",
         });
-      else toast.error(error.message);
+      else if (error.code === "over_email_send_rate_limit")
+        setErrors({ form: "The canteen has reached its verification email limit. Wait before trying again." });
+      else if (error.code === "email_address_not_authorized")
+        setErrors({ form: "Verification emails are currently limited to approved addresses. Contact the canteen for access." });
+      else setErrors({ form: error.message });
       setLoading(false);
       return;
     }
-    toast.success("Account created! Please check your email to verify.");
+    toast.success(needsVerification ? "Account created. Check your email to verify it." : "Account created. You can sign in now.");
     navigate("/login");
   }
 
   const field = (key, label, type = "text", placeholder = "") => (
     <div>
-      <label className="block text-sm font-medium text-gray-300 mb-1.5">
+      <label htmlFor={key} className="block text-sm font-medium text-gray-300 mb-1.5">
         {label}
       </label>
       <input
+        id={key}
+        aria-invalid={Boolean(errors[key])}
+        aria-describedby={errors[key] ? key + "-error" : undefined}
         type={type}
         value={form[key]}
         placeholder={placeholder}
@@ -71,7 +79,7 @@ export default function Register() {
         className={`w-full bg-gray-800 border rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none transition-colors ${errors[key] ? "border-red-500" : "border-gray-700 focus:border-orange-500"}`}
       />
       {errors[key] && (
-        <p className="text-red-400 text-xs mt-1">{errors[key]}</p>
+        <p role="alert" id={key + "-error"} className="text-red-400 text-sm mt-1">{errors[key]}</p>
       )}
     </div>
   );
@@ -87,6 +95,7 @@ export default function Register() {
           <p className="text-gray-400 mt-2">Start ordering delicious food</p>
         </div>
         <form
+          noValidate
           onSubmit={handleSubmit}
           className="bg-gray-900 rounded-2xl p-8 border border-gray-800 space-y-5"
         >
@@ -94,6 +103,7 @@ export default function Register() {
           {field("email", "Email Address", "email", "ali@test.com")}
           {field("phone", "Phone Number", "tel", "03001234567")}
           {field("password", "Password", "password", "••••••••")}
+          {errors.form && <p role="alert" className="text-red-400">{errors.form}</p>}
           <button
             type="submit"
             disabled={loading}

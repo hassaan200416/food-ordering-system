@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
+import { useAuth } from "../../context/useAuth";
 import toast from "react-hot-toast";
 import { Search } from "lucide-react";
 
@@ -10,6 +11,7 @@ const ROLE_COLORS = {
 };
 
 export default function AdminUsers() {
+  const { user } = useAuth();
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
@@ -19,7 +21,8 @@ export default function AdminUsers() {
       .from("profiles")
       .select("*")
       .order("created_at", { ascending: false })
-      .then(({ data }) => {
+      .then(({ data, error }) => {
+        if (error) toast.error("Could not load registered users.");
         setUsers(data || []);
         setLoading(false);
       });
@@ -27,9 +30,7 @@ export default function AdminUsers() {
 
   async function changeRole(id, role) {
     const { error } = await supabase
-      .from("profiles")
-      .update({ role })
-      .eq("id", id);
+      .rpc("set_canteen_role", { p_user: id, p_role: role });
     if (error) return toast.error("Failed to update role");
     toast.success("Role updated");
     setUsers((prev) => prev.map((u) => (u.id === id ? { ...u, role } : u)));
@@ -68,7 +69,7 @@ export default function AdminUsers() {
         />
       </div>
 
-      <div className="bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden">
+      <div className="bg-gray-900 border border-gray-800 rounded-2xl overflow-x-auto">
         <table className="w-full">
           <thead>
             <tr className="border-b border-gray-800">
@@ -113,6 +114,8 @@ export default function AdminUsers() {
                 </td>
                 <td className="px-6 py-4">
                   <select
+                    aria-label={"Role for " + u.full_name}
+                    disabled={u.id === user.id}
                     value={u.role}
                     onChange={(e) => changeRole(u.id, e.target.value)}
                     className="bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-white text-sm focus:outline-none focus:border-orange-500"

@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/useAuth";
 import toast from "react-hot-toast";
 import { Star, ChevronDown, ChevronUp } from "lucide-react";
 
@@ -15,32 +16,24 @@ const STATUS_COLORS = {
 
 export default function Orders() {
   const { user } = useAuth();
+  const { state } = useLocation();
+  const confirmation = state?.confirmation?.customer_id === user.id ? state.confirmation : null;
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [expanded, setExpanded] = useState(null);
+  const [expanded, setExpanded] = useState(confirmation?.id ?? null);
+  const [error, setError] = useState("");
   const [reviews, setReviews] = useState({});
+  const [reviewError, setReviewError] = useState("");
   const [rating, setRating] = useState({});
   const [comment, setComment] = useState({});
 
-  useEffect(() => {
-    fetchOrders();
-    const channel = supabase
-      .channel("orders-realtime")
-      .on(
-        "postgres_changes",
-        { event: "UPDATE", schema: "public", table: "orders" },
-        fetchOrders,
-      )
-      .subscribe();
-    return () => supabase.removeChannel(channel);
-  }, [user]);
-
-  async function fetchOrders() {
-    const { data } = await supabase
+  const fetchOrders = useCallback(async () => {
+    const { data, error } = await supabase
       .from("orders")
       .select(`*, order_items(*)`)
       .eq("customer_id", user.id)
       .order("created_at", { ascending: false });
+    setError(error ? "Orders could not be loaded. Try again." : "");
     setOrders(data || []);
     const { data: rev } = await supabase
       .from("reviews")
@@ -50,17 +43,33 @@ export default function Orders() {
     rev?.forEach((r) => (reviewed[r.order_id] = true));
     setReviews(reviewed);
     setLoading(false);
-  }
+  }, [user.id]);
+
+  useEffect(() => {
+    const initial = window.setTimeout(fetchOrders, 0);
+    const channel = supabase
+      .channel("orders-realtime")
+      .on(
+        "postgres_changes",
+        { event: "UPDATE", schema: "public", table: "orders", filter: "customer_id=eq." + user.id },
+        fetchOrders,
+      )
+      .subscribe((status) => { if (status === "SUBSCRIBED") fetchOrders(); });
+    const poll = window.setInterval(fetchOrders, 15000);
+    return () => { window.clearTimeout(initial); window.clearInterval(poll); supabase.removeChannel(channel); };
+  }, [fetchOrders, user.id]);
+
 
   async function submitReview(orderId) {
-    if (!rating[orderId]) return toast.error("Please select a rating");
+    if (!rating[orderId]) return setReviewError("Select a star rating.");
+    setReviewError("");
     const { error } = await supabase.from("reviews").insert({
       order_id: orderId,
       customer_id: user.id,
       rating: rating[orderId],
       comment: comment[orderId] || "",
     });
-    if (error) return toast.error("Failed to submit review");
+    if (error) return setReviewError(error.code === "23505" ? "This order already has a review." : "Could not submit your review. Try again.");
     toast.success("Review submitted!");
     setReviews((p) => ({ ...p, [orderId]: true }));
   }
@@ -72,7 +81,9 @@ export default function Orders() {
       </div>
     );
 
-  if (orders.length === 0)
+  if (error) return <button onClick={fetchOrders} className="text-red-400">{error}</button>;
+
+  if (orders.length === 0 && !confirmation)
     return (
       <div className="text-center py-24 text-gray-500">
         <p className="text-xl font-semibold text-gray-400 mb-2">
@@ -87,21 +98,28 @@ export default function Orders() {
   return (
     <div>
       <h1 className="text-3xl font-bold text-white mb-8">My Orders</h1>
+      {confirmation && <section role="status" className="mb-6 rounded-2xl border border-green-600/40 bg-green-950/40 p-5">
+        <h2 className="text-xl font-semibold text-green-300">Order placed</h2>
+        <p className="mt-2 break-all text-gray-200">{confirmation.order_number}</p>
+        <p className="mt-1 text-gray-300">Estimated preparation time is {confirmation.estimated_minutes} minutes. Pay cash when you receive your order.</p>
+      </section>}
       <div className="space-y-4">
         {orders.map((order) => (
           <div
             key={order.id}
             className="bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden"
           >
-            <div
-              className="p-5 flex items-center justify-between cursor-pointer"
+            <button
+              type="button"
+              aria-expanded={expanded === order.id}
+              className="p-5 w-full text-left flex items-center justify-between cursor-pointer"
               onClick={() =>
                 setExpanded(expanded === order.id ? null : order.id)
               }
             >
               <div className="flex items-center gap-4">
                 <div>
-                  <p className="font-semibold text-white">
+                  <p className="font-semibold text-white break-all">
                     {order.order_number}
                   </p>
                   <p className="text-sm text-gray-400">
@@ -113,7 +131,7 @@ export default function Orders() {
                 <span
                   className={`text-xs font-semibold px-3 py-1 rounded-full ${STATUS_COLORS[order.status]}`}
                 >
-                  {order.status}
+                  {order.status === "Ready" ? "Ready for Pickup" : order.status}
                 </span>
               </div>
               <div className="flex items-center gap-4">
@@ -126,10 +144,12 @@ export default function Orders() {
                   <ChevronDown size={18} className="text-gray-400" />
                 )}
               </div>
-            </div>
+            </button>
 
             {expanded === order.id && (
               <div className="border-t border-gray-800 p-5">
+                {order.rejection_reason && <p className="mb-3 text-red-300">{order.rejection_reason}</p>}
+                {order.paid_at && <p className="mb-3 text-green-400">Cash payment received</p>}
                 <div className="space-y-2 mb-4">
                   {order.order_items?.map((item) => (
                     <div key={item.id} className="flex justify-between text-sm">
@@ -152,6 +172,8 @@ export default function Orders() {
                       {[1, 2, 3, 4, 5].map((s) => (
                         <button
                           key={s}
+                          aria-label={s + " stars"}
+                          aria-pressed={rating[order.id] === s}
                           onClick={() =>
                             setRating((p) => ({ ...p, [order.id]: s }))
                           }
@@ -168,6 +190,8 @@ export default function Orders() {
                       ))}
                     </div>
                     <input
+                      aria-label="Optional review"
+                      maxLength={1000}
                       value={comment[order.id] || ""}
                       onChange={(e) =>
                         setComment((p) => ({
@@ -178,6 +202,7 @@ export default function Orders() {
                       placeholder="Leave a review (optional)"
                       className="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-2.5 text-white text-sm placeholder-gray-500 focus:outline-none focus:border-orange-500 mb-3"
                     />
+                    {reviewError && <p role="alert" className="mb-3 text-red-400">{reviewError}</p>}
                     <button
                       onClick={() => submitReview(order.id)}
                       className="bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold px-5 py-2 rounded-xl transition-colors"

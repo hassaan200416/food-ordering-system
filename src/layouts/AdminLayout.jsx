@@ -1,5 +1,5 @@
 import { Outlet, NavLink, useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 import { BarChart3, Users, LogOut, UtensilsCrossed } from "lucide-react";
 
 export default function AdminLayout() {
@@ -14,7 +14,7 @@ export default function AdminLayout() {
   return (
     <div className="min-h-screen bg-gray-950 text-white">
       <nav className="bg-gray-900 border-b border-gray-800 sticky top-0 z-50">
-        <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+        <div className="max-w-6xl mx-auto px-4 py-3 min-h-16 flex flex-wrap gap-3 items-center justify-between">
           <div className="flex items-center gap-2">
             <UtensilsCrossed className="text-orange-500" size={24} />
             <span className="font-bold text-lg">Admin Panel</span>
@@ -37,10 +37,12 @@ export default function AdminLayout() {
             >
               <Users size={16} /> Users
             </NavLink>
+            <NavLink to="/admin/settings" className={({ isActive }) => isActive ? "text-orange-400" : "text-gray-400 hover:text-white"}>Settings</NavLink>
           </div>
           <div className="flex items-center gap-3">
             <span className="text-sm text-gray-400">{profile?.full_name}</span>
             <button
+              aria-label="Sign out"
               onClick={handleSignOut}
               className="text-gray-400 hover:text-red-400 transition-colors"
             >

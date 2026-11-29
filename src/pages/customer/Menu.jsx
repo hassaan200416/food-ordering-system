@@ -1,40 +1,46 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
-import { useCart } from "../../context/CartContext";
+import { useCart } from "../../context/useCart";
+import { Link } from "react-router-dom";
 import toast from "react-hot-toast";
 import { ShoppingCart, Search } from "lucide-react";
 
 const CATEGORIES = ["All", "Main Course", "Snacks", "Drinks", "Desserts"];
 
-export default function Menu() {
+export default function Menu({ dashboard = false }) {
   const [items, setItems] = useState([]);
-  const [filtered, setFiltered] = useState([]);
+  const [error, setError] = useState("");
   const [category, setCategory] = useState("All");
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const { addToCart } = useCart();
 
   useEffect(() => {
-    supabase
+    let active = true;
+    async function load() {
+    await supabase
       .from("menu_items")
       .select("*")
       .eq("is_available", true)
+      .is("archived_at", null)
       .order("category")
-      .then(({ data }) => {
-        setItems(data || []);
+      .then(({ data, error }) => {
+        if (!active) return;
+        setError(error ? "The menu could not be loaded." : "");
+        if (!error) setItems(data);
         setLoading(false);
       });
+    }
+    load();
+    const channel = supabase.channel("customer-menu").on("postgres_changes",
+      { event: "*", schema: "public", table: "menu_items" }, load)
+      .subscribe((status) => { if (status === "SUBSCRIBED") load(); });
+    const poll = window.setInterval(load, 15000);
+    return () => { active = false; window.clearInterval(poll); supabase.removeChannel(channel); };
   }, []);
 
-  useEffect(() => {
-    let res = items;
-    if (category !== "All") res = res.filter((i) => i.category === category);
-    if (search.trim())
-      res = res.filter((i) =>
-        i.name.toLowerCase().includes(search.toLowerCase()),
-      );
-    setFiltered(res);
-  }, [items, category, search]);
+  const filtered = items.filter((item) => (category === "All" || item.category === category)
+    && item.name.toLowerCase().includes(search.trim().toLowerCase()));
 
   function handleAdd(item) {
     addToCart(item);
@@ -51,8 +57,9 @@ export default function Menu() {
   return (
     <div>
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-white mb-2">Our Menu</h1>
-        <p className="text-gray-400">Fresh food made with care</p>
+        <h1 className="text-3xl font-bold text-white mb-2">{dashboard ? "Customer Dashboard" : "Canteen Menu"}</h1>
+        {dashboard && <Link to="/menu" className="text-orange-400 underline">Browse menu</Link>}
+        {error && <p role="alert" className="text-red-400">{error}</p>}
       </div>
 
       <div className="flex flex-col sm:flex-row gap-4 mb-8">
@@ -62,6 +69,7 @@ export default function Menu() {
             className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
           />
           <input
+            aria-label="Search menu by name"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search menu..."
@@ -72,6 +80,7 @@ export default function Menu() {
           {CATEGORIES.map((c) => (
             <button
               key={c}
+              aria-pressed={category === c}
               onClick={() => setCategory(c)}
               className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${category === c ? "bg-orange-500 text-white" : "bg-gray-900 text-gray-400 hover:text-white border border-gray-700"}`}
             >
@@ -101,7 +110,8 @@ export default function Menu() {
                     {item.category}
                   </span>
                 </div>
-                <p className="text-gray-400 text-sm mb-4">{item.description}</p>
+                <p className="text-gray-400 mb-3">{item.description || "Description unavailable"}</p>
+                <p className="text-green-400 text-sm mb-4">Available</p>
               </div>
               <div className="flex items-center justify-between mt-auto">
                 <span className="text-orange-500 font-bold text-xl">

@@ -11,58 +11,49 @@ import {
 } from "recharts";
 import { TrendingUp, ShoppingBag, DollarSign, Users } from "lucide-react";
 
+const dateInPakistan = (date) => new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Karachi", year: "numeric", month: "2-digit", day: "2-digit",
+}).format(date);
+
 export default function AdminReports() {
-  const [orders, setOrders] = useState([]);
+  const [dates, setDates] = useState(() => ({
+    from: dateInPakistan(new Date(Date.now() - 6 * 86400000)),
+    to: dateInPakistan(new Date()),
+  }));
+  const [range, setRange] = useState(dates);
+  const [report, setReport] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [range, setRange] = useState(7);
+  const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
-    fetchData();
+    const controller = new AbortController();
+    supabase.rpc("canteen_report", { p_from: range.from, p_to: range.to })
+      .abortSignal(controller.signal).then(({ data, error }) => {
+        if (controller.signal.aborted) return;
+        setErrorMessage(error ? error.message : "");
+        setReport(data);
+        setLoading(false);
+      });
+    return () => controller.abort();
   }, [range]);
 
-  async function fetchData() {
+  function generate(event) {
+    event.preventDefault();
+    if (!dates.from || !dates.to || dates.to < dates.from) {
+      setErrorMessage("Select a start date on or before the end date.");
+      return;
+    }
     setLoading(true);
-    const from = new Date();
-    from.setDate(from.getDate() - range);
-    const { data } = await supabase
-      .from("orders")
-      .select(`*, order_items(*)`)
-      .gte("created_at", from.toISOString())
-      .order("created_at");
-    setOrders(data || []);
-    setLoading(false);
+    setErrorMessage("");
+    setReport(null);
+    setRange({ ...dates });
   }
 
-  const delivered = orders.filter((o) => o.status === "Delivered");
-  const totalRevenue = delivered.reduce(
-    (s, o) => s + Number(o.total_amount),
-    0,
-  );
-  const totalOrders = orders.length;
-
-  const dailyData = orders.reduce((acc, o) => {
-    const day = new Date(o.created_at).toLocaleDateString("en-PK", {
-      month: "short",
-      day: "numeric",
-    });
-    const existing = acc.find((a) => a.date === day);
-    if (existing) {
-      existing.orders++;
-      existing.revenue += Number(o.total_amount);
-    } else acc.push({ date: day, orders: 1, revenue: Number(o.total_amount) });
-    return acc;
-  }, []);
-
-  const itemFreq = {};
-  orders.forEach((o) =>
-    o.order_items?.forEach((i) => {
-      itemFreq[i.name] = (itemFreq[i.name] || 0) + i.quantity;
-    }),
-  );
-  const topItems = Object.entries(itemFreq)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 5);
-
+  const totalOrders = report?.totalOrders ?? 0;
+  const totalRevenue = report?.revenue ?? 0;
+  const delivered = report?.delivered ?? 0;
+  const dailyData = report?.daily ?? [];
+  const topItems = report?.popular ?? [];
   const stats = [
     {
       label: "Total Orders",
@@ -72,7 +63,7 @@ export default function AdminReports() {
     },
     {
       label: "Delivered",
-      value: delivered.length,
+      value: delivered,
       icon: TrendingUp,
       color: "text-green-400",
     },
@@ -84,8 +75,8 @@ export default function AdminReports() {
     },
     {
       label: "Avg Order",
-      value: totalOrders
-        ? `Rs. ${Math.round(totalRevenue / totalOrders)}`
+      value: delivered
+        ? `Rs. ${Math.round(totalRevenue / delivered)}`
         : "Rs. 0",
       icon: Users,
       color: "text-purple-400",
@@ -94,24 +85,20 @@ export default function AdminReports() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
         <div>
           <h1 className="text-3xl font-bold text-white">Reports</h1>
           <p className="text-gray-400 mt-1">Overview of system activity</p>
         </div>
-        <div className="flex gap-2">
-          {[7, 14, 30].map((d) => (
-            <button
-              key={d}
-              onClick={() => setRange(d)}
-              className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${range === d ? "bg-orange-500 text-white" : "bg-gray-900 text-gray-400 border border-gray-700"}`}
-            >
-              {d}d
-            </button>
-          ))}
-        </div>
+        <form noValidate onSubmit={generate} className="flex flex-wrap items-end gap-3">
+          <label className="text-sm text-gray-300">From<input type="date" value={dates.from} onChange={(event) => setDates({ ...dates, from: event.target.value })} className="mt-1 block rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-white" /></label>
+          <label className="text-sm text-gray-300">To<input type="date" value={dates.to} onChange={(event) => setDates({ ...dates, to: event.target.value })} className="mt-1 block rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-white" /></label>
+          <button className="rounded-lg bg-orange-600 px-4 py-2 font-medium">Generate report</button>
+        </form>
       </div>
-
+      {errorMessage && <p role="alert" className="mb-4 text-red-400">{errorMessage}</p>}
+      {loading && <p role="status" className="mb-4 text-gray-300">Generating report…</p>}
+      {report && <>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         {stats.map((s) => (
           <div
@@ -163,16 +150,16 @@ export default function AdminReports() {
             <p className="text-gray-500 text-sm">No data yet</p>
           ) : (
             <div className="space-y-4">
-              {topItems.map(([name, count], i) => (
+              {topItems.map(({ name, quantity }) => (
                 <div key={name}>
                   <div className="flex justify-between text-sm mb-1.5">
                     <span className="text-gray-300 font-medium">{name}</span>
-                    <span className="text-gray-400">{count} orders</span>
+                    <span className="text-gray-400">{quantity} sold or ordered</span>
                   </div>
                   <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
                     <div
                       className="h-full bg-orange-500 rounded-full"
-                      style={{ width: `${(count / topItems[0][1]) * 100}%` }}
+                      style={{ width: `${(quantity / topItems[0].quantity) * 100}%` }}
                     />
                   </div>
                 </div>
@@ -181,6 +168,7 @@ export default function AdminReports() {
           )}
         </div>
       </div>
+      </>}
     </div>
   );
 }

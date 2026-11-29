@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
 import toast from "react-hot-toast";
 
@@ -21,10 +21,21 @@ const NEXT_STATUS = {
 export default function StaffOrders() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState("");
   const [filter, setFilter] = useState("active");
 
+  const fetchOrders = useCallback(async () => {
+    const { data, error } = await supabase
+      .from("orders")
+      .select(`*, order_items(*), profiles(full_name, phone)`)
+      .order("created_at", { ascending: false });
+    setErrorMessage(error ? "Orders could not be loaded." : "");
+    if (!error) setOrders(data);
+    setLoading(false);
+  }, []);
+
   useEffect(() => {
-    fetchOrders();
+    const initial = window.setTimeout(fetchOrders, 0);
     const channel = supabase
       .channel("staff-orders")
       .on(
@@ -32,25 +43,17 @@ export default function StaffOrders() {
         { event: "*", schema: "public", table: "orders" },
         fetchOrders,
       )
-      .subscribe();
-    return () => supabase.removeChannel(channel);
-  }, []);
+      .subscribe((status) => { if (status === "SUBSCRIBED") fetchOrders(); });
+    const poll = window.setInterval(fetchOrders, 15000);
+    return () => { window.clearTimeout(initial); window.clearInterval(poll); supabase.removeChannel(channel); };
+  }, [fetchOrders]);
 
-  async function fetchOrders() {
-    const { data } = await supabase
-      .from("orders")
-      .select(`*, order_items(*), profiles(full_name, phone)`)
-      .order("created_at", { ascending: false });
-    setOrders(data || []);
-    setLoading(false);
-  }
 
   async function updateStatus(orderId, status) {
     const { error } = await supabase
-      .from("orders")
-      .update({ status, updated_at: new Date().toISOString() })
-      .eq("id", orderId);
-    if (error) return toast.error("Failed to update order");
+      .rpc("advance_canteen_order", { p_order: orderId, p_status: status });
+    await fetchOrders();
+    if (error) return toast.error(error.message);
     toast.success(`Order marked as ${status}`);
   }
 
@@ -93,6 +96,7 @@ export default function StaffOrders() {
         </div>
       </div>
 
+      {errorMessage && <p role="alert" className="mb-4 text-red-400">{errorMessage}</p>}
       {displayed.length === 0 ? (
         <div className="text-center py-16 text-gray-500">
           <p className="text-lg">
@@ -108,7 +112,7 @@ export default function StaffOrders() {
             >
               <div className="flex justify-between items-start mb-4">
                 <div>
-                  <p className="font-bold text-white text-lg">
+                  <p className="font-bold text-white text-lg break-all">
                     {order.order_number}
                   </p>
                   <p className="text-sm text-gray-400">
@@ -123,7 +127,7 @@ export default function StaffOrders() {
                 <span
                   className={`text-xs font-semibold px-3 py-1 rounded-full border ${STATUS_COLORS[order.status]}`}
                 >
-                  {order.status}
+                  {order.status === "Ready" ? "Ready for Pickup" : order.status}
                 </span>
               </div>
 
@@ -146,6 +150,9 @@ export default function StaffOrders() {
                 </div>
               </div>
 
+              {order.status === "Placed" && (
+                <p className="mb-2 text-sm text-gray-300">Respond by {new Date(new Date(order.created_at).getTime() + 300000).toLocaleTimeString("en-PK", { timeZone: "Asia/Karachi", timeStyle: "medium" })} PKT</p>
+              )}
               {order.status === "Placed" && (
                 <div className="flex gap-3">
                   <button
@@ -170,7 +177,7 @@ export default function StaffOrders() {
                   }
                   className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-2.5 rounded-xl transition-colors text-sm"
                 >
-                  Mark as {NEXT_STATUS[order.status]}
+                  {order.status === "Ready" ? "Confirm cash received and deliver" : order.status === "Preparing" ? "Mark ready for pickup" : "Start preparing"}
                 </button>
               )}
             </div>

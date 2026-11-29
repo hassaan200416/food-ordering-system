@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
 import toast from "react-hot-toast";
-import { Plus, Pencil, X, Check } from "lucide-react";
+import { Plus, Pencil, X, Check, Trash2 } from "lucide-react";
 
 const CATEGORIES = ["Main Course", "Snacks", "Drinks", "Desserts"];
 const empty = {
@@ -18,6 +18,8 @@ export default function StaffMenu() {
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState(empty);
   const [editId, setEditId] = useState(null);
+  const [formError, setFormError] = useState("");
+  const [removing, setRemoving] = useState(null);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -28,22 +30,25 @@ export default function StaffMenu() {
     const { data } = await supabase
       .from("menu_items")
       .select("*")
+      .is("archived_at", null)
       .order("category");
     setItems(data || []);
     setLoading(false);
   }
 
-  async function handleSave() {
-    if (!form.name.trim()) return toast.error("Name is required");
-    if (!form.price || isNaN(form.price) || Number(form.price) <= 0)
-      return toast.error("Enter a valid price");
+  async function handleSave(event) {
+    event.preventDefault();
+    if (!form.name.trim()) return setFormError("Enter an item name.");
+    if (!/^\d{1,8}(\.\d{1,2})?$/.test(form.price) || Number(form.price) <= 0)
+      return setFormError("Enter a positive price with up to two decimal places.");
+    setFormError("");
     setSaving(true);
-    const payload = { ...form, price: Number(form.price) };
+    const payload = { ...form, name: form.name.trim(), description: form.description.trim(), price: Number(form.price) };
     const { error } = editId
       ? await supabase.from("menu_items").update(payload).eq("id", editId)
       : await supabase.from("menu_items").insert(payload);
     if (error) {
-      toast.error("Failed to save item");
+      setFormError("Could not save the item. Try again.");
       setSaving(false);
       return;
     }
@@ -68,14 +73,24 @@ export default function StaffMenu() {
   }
 
   async function toggleAvailability(item) {
-    await supabase
+    const { error } = await supabase
       .from("menu_items")
       .update({ is_available: !item.is_available })
       .eq("id", item.id);
+    if (error) return toast.error("Could not change availability.");
     toast.success(
       `${item.name} marked as ${!item.is_available ? "available" : "unavailable"}`,
     );
     fetchItems();
+  }
+
+  async function removeItem(item) {
+    const { error } = await supabase.from("menu_items")
+      .update({ archived_at: new Date().toISOString(), is_available: false }).eq("id", item.id);
+    if (error) return toast.error("Could not remove the item.");
+    setRemoving(null);
+    await fetchItems();
+    toast.success("Item removed");
   }
 
   if (loading)
@@ -100,12 +115,12 @@ export default function StaffMenu() {
           }}
           className="flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-5 py-2.5 rounded-xl transition-colors"
         >
-          <Plus size={18} /> Add Item
+          <Plus size={18} /> Add New Item
         </button>
       </div>
 
       {showForm && (
-        <div className="bg-gray-900 border border-gray-700 rounded-2xl p-6 mb-8">
+        <form noValidate onSubmit={handleSave} className="bg-gray-900 border border-gray-700 rounded-2xl p-6 mb-8">
           <h2 className="text-lg font-semibold text-white mb-5">
             {editId ? "Edit Item" : "Add New Item"}
           </h2>
@@ -179,16 +194,19 @@ export default function StaffMenu() {
               Available for ordering
             </label>
           </div>
+          {formError && <p role="alert" className="mb-4 text-red-400">{formError}</p>}
           <div className="flex gap-3">
             <button
-              onClick={handleSave}
+              type="submit"
               disabled={saving}
               className="flex items-center gap-2 bg-orange-500 hover:bg-orange-600 disabled:opacity-50 text-white font-semibold px-5 py-2.5 rounded-xl transition-colors"
             >
               <Check size={16} /> {saving ? "Saving..." : "Save Item"}
             </button>
             <button
+              type="button"
               onClick={() => {
+                setFormError("");
                 setShowForm(false);
                 setEditId(null);
                 setForm(empty);
@@ -198,7 +216,7 @@ export default function StaffMenu() {
               <X size={16} /> Cancel
             </button>
           </div>
-        </div>
+        </form>
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -217,7 +235,7 @@ export default function StaffMenu() {
             <p className="text-orange-500 font-bold text-lg mb-4">
               Rs. {item.price}
             </p>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <button
                 onClick={() => startEdit(item)}
                 className="flex items-center gap-1.5 bg-gray-800 hover:bg-gray-700 text-white text-sm font-medium px-3 py-2 rounded-xl transition-colors"
@@ -230,7 +248,9 @@ export default function StaffMenu() {
               >
                 {item.is_available ? "Mark Unavailable" : "Mark Available"}
               </button>
+              <button aria-label={"Remove " + item.name} onClick={() => setRemoving(item.id)} className="rounded-xl bg-red-500/10 px-3 py-2 text-red-400"><Trash2 size={16} /></button>
             </div>
+            {removing === item.id && <div className="mt-4 text-sm"><p>Remove {item.name} from the menu?</p><button className="mr-4 mt-2 text-red-400" onClick={() => removeItem(item)}>Confirm removal</button><button onClick={() => setRemoving(null)}>Cancel</button></div>}
           </div>
         ))}
       </div>

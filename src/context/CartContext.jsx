@@ -1,7 +1,6 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 
-const CartContext = createContext({});
-export const useCart = () => useContext(CartContext);
+import { CartContext } from "./useCart";
 
 export function CartProvider({ children }) {
   const [cart, setCart] = useState(() => {
@@ -24,7 +23,7 @@ export function CartProvider({ children }) {
       const existing = prev.find((i) => i.id === item.id);
       if (existing)
         return prev.map((i) =>
-          i.id === item.id ? { ...i, quantity: i.quantity + 1 } : i,
+          i.id === item.id ? { ...i, quantity: Math.min(i.quantity + 1, 99) } : i,
         );
       return [...prev, { ...item, quantity: 1 }];
     });
@@ -36,9 +35,15 @@ export function CartProvider({ children }) {
 
   function updateQuantity(id, quantity) {
     if (quantity < 1) return removeFromCart(id);
-    setCart((prev) => prev.map((i) => (i.id === id ? { ...i, quantity } : i)));
+    setCart((prev) => prev.map((i) => (i.id === id ? { ...i, quantity: Math.min(quantity, 99) } : i)));
   }
 
+  function refreshPrices(items) {
+    const prices = new Map(items.map(({ id, price }) => [id, price]));
+    setCart((previous) => previous.map((item) =>
+      prices.has(item.id) ? { ...item, price: prices.get(item.id) } : item,
+    ));
+  }
   function clearCart() {
     setCart([]);
   }
@@ -53,6 +58,7 @@ export function CartProvider({ children }) {
         removeFromCart,
         updateQuantity,
         clearCart,
+        refreshPrices,
       }}
     >
       {children}
