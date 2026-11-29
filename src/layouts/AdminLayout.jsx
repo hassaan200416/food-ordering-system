@@ -19,7 +19,7 @@ export default function AdminLayout() {
             <UtensilsCrossed className="text-orange-500" size={24} />
             <span className="font-bold text-lg">Admin Panel</span>
           </div>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6">
             <NavLink
               to="/admin"
               end
@@ -37,6 +37,7 @@ export default function AdminLayout() {
             >
               <Users size={16} /> Users
             </NavLink>
+            <NavLink to="/admin/reviews" className={({ isActive }) => isActive ? "text-orange-400" : "text-gray-400 hover:text-white"}>Reviews</NavLink>
             <NavLink to="/admin/settings" className={({ isActive }) => isActive ? "text-orange-400" : "text-gray-400 hover:text-white"}>Settings</NavLink>
           </div>
           <div className="flex items-center gap-3">

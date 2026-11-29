@@ -15,6 +15,7 @@ const StaffOrders = lazy(() => import("./pages/staff/StaffOrders"));
 const StaffMenu = lazy(() => import("./pages/staff/StaffMenu"));
 const AdminUsers = lazy(() => import("./pages/admin/AdminUsers"));
 const AdminSettings = lazy(() => import("./pages/admin/AdminSettings"));
+const AdminReviews = lazy(() => import("./pages/admin/AdminReviews"));
 const AdminReports = lazy(() => import("./pages/admin/AdminReports"));
 
 function ProtectedRoute({ children, allowedRoles }) {
@@ -78,6 +79,7 @@ export default function App() {
         >
           <Route index element={<AdminReports />} />
           <Route path="settings" element={<AdminSettings />} />
+          <Route path="reviews" element={<AdminReviews />} />
           <Route path="users" element={<AdminUsers />} />
         </Route>
 

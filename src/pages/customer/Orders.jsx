@@ -22,7 +22,6 @@ export default function Orders() {
   const [loading, setLoading] = useState(true);
   const [expanded, setExpanded] = useState(confirmation?.id ?? null);
   const [error, setError] = useState("");
-  const [reviews, setReviews] = useState({});
   const [reviewError, setReviewError] = useState("");
   const [rating, setRating] = useState({});
   const [comment, setComment] = useState({});
@@ -30,18 +29,11 @@ export default function Orders() {
   const fetchOrders = useCallback(async () => {
     const { data, error } = await supabase
       .from("orders")
-      .select(`*, order_items(*)`)
+      .select("*, order_items(*), reviews(rating, comment, created_at)")
       .eq("customer_id", user.id)
       .order("created_at", { ascending: false });
     setError(error ? "Orders could not be loaded. Try again." : "");
     setOrders(data || []);
-    const { data: rev } = await supabase
-      .from("reviews")
-      .select("order_id")
-      .eq("customer_id", user.id);
-    const reviewed = {};
-    rev?.forEach((r) => (reviewed[r.order_id] = true));
-    setReviews(reviewed);
     setLoading(false);
   }, [user.id]);
 
@@ -63,15 +55,17 @@ export default function Orders() {
   async function submitReview(orderId) {
     if (!rating[orderId]) return setReviewError("Select a star rating.");
     setReviewError("");
-    const { error } = await supabase.from("reviews").insert({
+    const { data: review, error } = await supabase.from("reviews").insert({
       order_id: orderId,
       customer_id: user.id,
       rating: rating[orderId],
-      comment: comment[orderId] || "",
-    });
+      comment: comment[orderId]?.trim() || null,
+    }).select("rating, comment, created_at").single();
     if (error) return setReviewError(error.code === "23505" ? "This order already has a review." : "Could not submit your review. Try again.");
     toast.success("Review submitted!");
-    setReviews((p) => ({ ...p, [orderId]: true }));
+    setOrders((previous) => previous.map((order) =>
+      order.id === orderId ? { ...order, reviews: review } : order,
+    ));
   }
 
   if (loading)
@@ -104,122 +98,125 @@ export default function Orders() {
         <p className="mt-1 text-gray-300">Estimated preparation time is {confirmation.estimated_minutes} minutes. Pay cash when you receive your order.</p>
       </section>}
       <div className="space-y-4">
-        {orders.map((order) => (
-          <div
-            key={order.id}
-            className="bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden"
-          >
-            <button
-              type="button"
-              aria-expanded={expanded === order.id}
-              className="p-5 w-full text-left flex items-center justify-between cursor-pointer"
-              onClick={() =>
-                setExpanded(expanded === order.id ? null : order.id)
-              }
+        {orders.map((order) => {
+          const review = Array.isArray(order.reviews) ? order.reviews[0] : order.reviews;
+          return (
+            <div
+              key={order.id}
+              className="bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden"
             >
-              <div className="flex items-center gap-4">
-                <div>
-                  <p className="font-semibold text-white break-all">
-                    {order.order_number}
-                  </p>
-                  <p className="text-sm text-gray-400">
-                    {new Date(order.created_at).toLocaleDateString("en-PK", {
-                      dateStyle: "medium",
-                    })}
-                  </p>
-                </div>
-                <span
-                  className={`text-xs font-semibold px-3 py-1 rounded-full ${STATUS_COLORS[order.status]}`}
-                >
-                  {order.status === "Ready" ? "Ready for Pickup" : order.status}
-                </span>
-              </div>
-              <div className="flex items-center gap-4">
-                <span className="text-orange-500 font-bold">
-                  Rs. {order.total_amount}
-                </span>
-                {expanded === order.id ? (
-                  <ChevronUp size={18} className="text-gray-400" />
-                ) : (
-                  <ChevronDown size={18} className="text-gray-400" />
-                )}
-              </div>
-            </button>
-
-            {expanded === order.id && (
-              <div className="border-t border-gray-800 p-5">
-                {order.rejection_reason && <p className="mb-3 text-red-300">{order.rejection_reason}</p>}
-                {order.paid_at && <p className="mb-3 text-green-400">Cash payment received</p>}
-                <div className="space-y-2 mb-4">
-                  {order.order_items?.map((item) => (
-                    <div key={item.id} className="flex justify-between text-sm">
-                      <span className="text-gray-300">
-                        {item.name} x{item.quantity}
-                      </span>
-                      <span className="text-gray-400">
-                        Rs. {item.price * item.quantity}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-
-                {order.status === "Delivered" && !reviews[order.id] && (
-                  <div className="border-t border-gray-800 pt-4 mt-4">
-                    <p className="text-sm font-medium text-white mb-3">
-                      Rate your order
+              <button
+                type="button"
+                aria-expanded={expanded === order.id}
+                className="p-5 w-full text-left flex items-center justify-between cursor-pointer"
+                onClick={() =>
+                  setExpanded(expanded === order.id ? null : order.id)
+                }
+              >
+                <div className="flex items-center gap-4">
+                  <div>
+                    <p className="font-semibold text-white break-all">
+                      {order.order_number}
                     </p>
-                    <div className="flex gap-1 mb-3">
-                      {[1, 2, 3, 4, 5].map((s) => (
-                        <button
-                          key={s}
-                          aria-label={s + " stars"}
-                          aria-pressed={rating[order.id] === s}
-                          onClick={() =>
-                            setRating((p) => ({ ...p, [order.id]: s }))
-                          }
-                        >
-                          <Star
-                            size={24}
-                            className={
-                              s <= (rating[order.id] || 0)
-                                ? "text-orange-500 fill-orange-500"
-                                : "text-gray-600"
-                            }
-                          />
-                        </button>
-                      ))}
-                    </div>
-                    <input
-                      aria-label="Optional review"
-                      maxLength={1000}
-                      value={comment[order.id] || ""}
-                      onChange={(e) =>
-                        setComment((p) => ({
-                          ...p,
-                          [order.id]: e.target.value,
-                        }))
-                      }
-                      placeholder="Leave a review (optional)"
-                      className="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-2.5 text-white text-sm placeholder-gray-500 focus:outline-none focus:border-orange-500 mb-3"
-                    />
-                    {reviewError && <p role="alert" className="mb-3 text-red-400">{reviewError}</p>}
-                    <button
-                      onClick={() => submitReview(order.id)}
-                      className="bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold px-5 py-2 rounded-xl transition-colors"
-                    >
-                      Submit Review
-                    </button>
+                    <p className="text-sm text-gray-400">
+                      {new Date(order.created_at).toLocaleDateString("en-PK", {
+                        dateStyle: "medium",
+                      })}
+                    </p>
                   </div>
-                )}
-                {order.status === "Delivered" && reviews[order.id] && (
-                  <p className="text-green-400 text-sm mt-4 border-t border-gray-800 pt-4">
-                    ✓ Review submitted
-                  </p>
-                )}
-              </div>
-            )}
-          </div>
-        ))}
+                  <span
+                    className={`text-xs font-semibold px-3 py-1 rounded-full ${STATUS_COLORS[order.status]}`}
+                  >
+                    {order.status === "Ready" ? "Ready for Pickup" : order.status}
+                  </span>
+                </div>
+                <div className="flex items-center gap-4">
+                  <span className="text-orange-500 font-bold">
+                    Rs. {order.total_amount}
+                  </span>
+                  {expanded === order.id ? (
+                    <ChevronUp size={18} className="text-gray-400" />
+                  ) : (
+                    <ChevronDown size={18} className="text-gray-400" />
+                  )}
+                </div>
+              </button>
+              {expanded === order.id && (
+                <div className="border-t border-gray-800 p-5">
+                  {order.rejection_reason && <p className="mb-3 text-red-300">{order.rejection_reason}</p>}
+                  {order.paid_at && <p className="mb-3 text-green-400">Cash payment received</p>}
+                  <div className="space-y-2 mb-4">
+                    {order.order_items?.map((item) => (
+                      <div key={item.id} className="flex justify-between text-sm">
+                        <span className="text-gray-300">
+                          {item.name} x{item.quantity}
+                        </span>
+                        <span className="text-gray-400">
+                          Rs. {item.price * item.quantity}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                  {order.status === "Delivered" && !review && (
+                    <div className="border-t border-gray-800 pt-4 mt-4">
+                      <p className="text-sm font-medium text-white mb-3">
+                        Rate your order
+                      </p>
+                      <div className="flex gap-1 mb-3">
+                        {[1, 2, 3, 4, 5].map((s) => (
+                          <button
+                            key={s}
+                            aria-label={s + " stars"}
+                            aria-pressed={rating[order.id] === s}
+                            onClick={() =>
+                              setRating((p) => ({ ...p, [order.id]: s }))
+                            }
+                          >
+                            <Star
+                              size={24}
+                              className={
+                                s <= (rating[order.id] || 0)
+                                  ? "text-orange-500 fill-orange-500"
+                                  : "text-gray-600"
+                              }
+                            />
+                          </button>
+                        ))}
+                      </div>
+                      <input
+                        aria-label="Optional review"
+                        maxLength={1000}
+                        value={comment[order.id] || ""}
+                        onChange={(e) =>
+                          setComment((p) => ({
+                            ...p,
+                            [order.id]: e.target.value,
+                          }))
+                        }
+                        placeholder="Leave a review (optional)"
+                        className="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-2.5 text-white text-sm placeholder-gray-500 focus:outline-none focus:border-orange-500 mb-3"
+                      />
+                      {reviewError && <p role="alert" className="mb-3 text-red-400">{reviewError}</p>}
+                      <button
+                        onClick={() => submitReview(order.id)}
+                        className="bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold px-5 py-2 rounded-xl transition-colors"
+                      >
+                        Submit Review
+                      </button>
+                    </div>
+                  )}
+                  {review && (
+                    <section className="mt-4 border-t border-gray-800 pt-4">
+                      <h3 className="font-semibold text-white">Your review</h3>
+                      <p className="mt-1 text-orange-400">{review.rating} out of 5 stars</p>
+                      {review.comment && <p className="mt-2 whitespace-pre-wrap break-words text-gray-300">{review.comment}</p>}
+                    </section>
+                  )}
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
     </div>
   );
