@@ -2,3 +2,4 @@ node_modules
 dist
 .env
 .env.local
+tests/fr02/.local/

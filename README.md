@@ -48,6 +48,8 @@ Set `BREVO_API_KEY` to a Brevo API key, `ORDER_EMAIL_FROM` to the verified sende
 
 ### Login lockout without a paid Supabase plan
 
+Run the isolated [FR-02 Docker demo](tests/fr02/README.md) to record a local result separately from the hosted result. It uses the existing lockout function and a new local test account.
+
 For the full FR-02 behavior, run Supabase on an existing machine using the self-hosted Docker setup and set the following variables on the Auth service. Install the project schema and migrations in that instance before enabling the hook. Run the frontend against that instance's project URL and public key. A Vercel frontend needs a publicly reachable HTTPS Supabase endpoint, so use local frontend hosting for the local-only demo.
 
 ```dotenv
