@@ -1,0 +1,2 @@
+Expected to reach the Customer Dashboard after sign-in.
+Wait timed out after 15023ms

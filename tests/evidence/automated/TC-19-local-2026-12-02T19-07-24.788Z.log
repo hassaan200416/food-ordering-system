@@ -1,0 +1,2309 @@
+2026-12-03 00:07:27,640 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2026-12-03 00:07:27,686 INFO o.a.j.JMeter: Loading user properties from: D:\Tools\apache-jmeter-5.6.3\bin\user.properties
+2026-12-03 00:07:27,688 INFO o.a.j.JMeter: Loading system properties from: D:\Tools\apache-jmeter-5.6.3\bin\system.properties
+2026-12-03 00:07:27,689 INFO o.a.j.JMeter: Setting JMeter property: port=51709
+2026-12-03 00:07:27,689 INFO o.a.j.JMeter: Setting JMeter property: host=127.0.0.1
+2026-12-03 00:07:27,689 INFO o.a.j.JMeter: Setting JMeter property: protocol=http
+2026-12-03 00:07:27,690 INFO o.a.j.JMeter: Setting JMeter property: users=50
+2026-12-03 00:07:27,690 INFO o.a.j.JMeter: Setting JMeter property: loops=10
+2026-12-03 00:07:27,690 INFO o.a.j.JMeter: Setting JMeter property: max_ms=3000
+2026-12-03 00:07:27,716 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-12-03 00:07:27,716 INFO o.a.j.JMeter: Version 5.6.3
+2026-12-03 00:07:27,716 INFO o.a.j.JMeter: java.version=21.0.13.1
+2026-12-03 00:07:27,716 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2026-12-03 00:07:27,717 INFO o.a.j.JMeter: os.name=Windows 10
+2026-12-03 00:07:27,717 INFO o.a.j.JMeter: os.arch=amd64
+2026-12-03 00:07:27,717 INFO o.a.j.JMeter: os.version=10.0
+2026-12-03 00:07:27,717 INFO o.a.j.JMeter: file.encoding=UTF-8
+2026-12-03 00:07:27,717 INFO o.a.j.JMeter: java.awt.headless=true
+2026-12-03 00:07:27,717 INFO o.a.j.JMeter: Max memory     =1073741824
+2026-12-03 00:07:27,717 INFO o.a.j.JMeter: Available Processors =4
+2026-12-03 00:07:27,741 INFO o.a.j.JMeter: Default Locale=English (EN)
+2026-12-03 00:07:27,741 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2026-12-03 00:07:27,741 INFO o.a.j.JMeter: JMeterHome=D:\Tools\apache-jmeter-5.6.3
+2026-12-03 00:07:27,742 INFO o.a.j.JMeter: user.dir  =D:\Food Ordering System
+2026-12-03 00:07:27,742 INFO o.a.j.JMeter: PWD       =D:\Food Ordering System
+2026-12-03 00:07:27,744 INFO o.a.j.JMeter: IP: 172.18.64.1 Name: DESKTOP-MRP4F5P FullName: DESKTOP-MRP4F5P.mshome.net
+2026-12-03 00:07:27,774 INFO o.a.j.JMeter: Setting property 'jmeter.reportgenerator.outputdir' to:'D:\Food Ordering System\tests\evidence\automated\TC-19-local-2026-12-02T19-07-24.788Z-report'
+2026-12-03 00:07:27,779 INFO o.a.j.s.FileServer: Default base='D:\Food Ordering System'
+2026-12-03 00:07:27,783 INFO o.a.j.s.FileServer: Set new base='D:\Food Ordering System\tests'
+2026-12-03 00:07:28,299 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-12-03 00:07:28,376 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-12-03 00:07:28,386 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-12-03 00:07:28,395 INFO o.a.j.s.SaveService: Loading file: tests\menu-load.jmx
+2026-12-03 00:07:28,536 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-03 00:07:28,536 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-03 00:07:28,536 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-03 00:07:28,536 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-03 00:07:28,537 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-12-03 00:07:28,537 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-12-03 00:07:28,558 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-12-03 00:07:28,577 INFO o.a.j.r.d.ReportGenerator: ReportGenerator will use for Parsing the separator: ','
+2026-12-03 00:07:28,577 INFO o.a.j.r.d.ReportGenerator: Will generate report at end of test from  results file: tests\evidence\automated\TC-19-local-2026-12-02T19-07-24.788Z.jtl
+2026-12-03 00:07:28,577 INFO o.a.j.r.d.ReportGenerator: Reading report generator properties from: D:\Tools\apache-jmeter-5.6.3\bin\reportgenerator.properties
+2026-12-03 00:07:28,579 INFO o.a.j.r.d.ReportGenerator: Merging with JMeter properties
+2026-12-03 00:07:28,586 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.temp_dir' not found, using default value 'temp' instead.
+2026-12-03 00:07:28,590 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.apdex_per_transaction' not found, using default value 'null' instead.
+2026-12-03 00:07:28,591 INFO o.a.j.r.c.ReportGeneratorConfiguration: apdex_per_transaction is empty, not APDEX per transaction customization
+2026-12-03 00:07:28,591 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.sample_filter' not found, using default value 'null' instead.
+2026-12-03 00:07:28,591 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.report_title' not found, using default value 'null' instead.
+2026-12-03 00:07:28,591 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.start_date' not found, using default value 'null' instead.
+2026-12-03 00:07:28,591 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.end_date' not found, using default value 'null' instead.
+2026-12-03 00:07:28,592 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.date_format' not found, using default value 'null' instead.
+2026-12-03 00:07:28,592 INFO o.a.j.r.c.ReportGeneratorConfiguration: Will use date range start date: null, end date: null
+2026-12-03 00:07:28,597 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.totalTPS.exclude_controllers' not found, using default value 'false' instead.
+2026-12-03 00:07:28,598 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.activeThreadsOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-03 00:07:28,598 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.timeVsThreads.exclude_controllers' not found, using default value 'false' instead.
+2026-12-03 00:07:28,599 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimeDistribution.exclude_controllers' not found, using default value 'false' instead.
+2026-12-03 00:07:28,599 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.transactionsPerSecond.exclude_controllers' not found, using default value 'false' instead.
+2026-12-03 00:07:28,599 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimePercentiles.exclude_controllers' not found, using default value 'false' instead.
+2026-12-03 00:07:28,599 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimePercentilesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-03 00:07:28,600 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-03 00:07:28,600 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.connectTimeOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-03 00:07:28,600 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.latenciesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-03 00:07:28,601 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.filters_only_sample_series' not found, using default value 'true' instead.
+2026-12-03 00:07:28,602 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.series_filter' not found, using default value '' instead.
+2026-12-03 00:07:28,602 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.show_controllers_only' not found, using default value 'false' instead.
+2026-12-03 00:07:28,602 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.filters_only_sample_series' not found, using default value 'true' instead.
+2026-12-03 00:07:28,603 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.series_filter' not found, using default value '' instead.
+2026-12-03 00:07:28,603 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.show_controllers_only' not found, using default value 'false' instead.
+2026-12-03 00:07:28,634 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-12-03 00:07:28,636 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-03 00:07:28,636 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-03 00:07:28,647 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-12-03 00:07:28,648 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-12-03 00:07:29,029 INFO o.a.j.JMeter: Running test (1796238449029)
+2026-12-03 00:07:29,071 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : Concurrent visitors
+2026-12-03 00:07:29,071 INFO o.a.j.e.StandardJMeterEngine: Starting 50 threads for group Concurrent visitors.
+2026-12-03 00:07:29,071 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-12-03 00:07:29,072 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=50 ramp-up=10 delayedStart=false
+2026-12-03 00:07:29,085 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-1
+2026-12-03 00:07:29,124 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-12-03 00:07:29,124 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-12-03 00:07:29,283 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-2
+2026-12-03 00:07:29,479 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-3
+2026-12-03 00:07:29,680 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-4
+2026-12-03 00:07:29,879 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-5
+2026-12-03 00:07:30,083 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-6
+2026-12-03 00:07:30,283 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-7
+2026-12-03 00:07:30,482 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-8
+2026-12-03 00:07:30,683 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-9
+2026-12-03 00:07:30,884 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-10
+2026-12-03 00:07:31,084 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-11
+2026-12-03 00:07:31,284 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-12
+2026-12-03 00:07:31,484 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-13
+2026-12-03 00:07:31,683 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-14
+2026-12-03 00:07:31,889 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-15
+2026-12-03 00:07:32,091 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-16
+2026-12-03 00:07:32,290 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-17
+2026-12-03 00:07:32,489 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-18
+2026-12-03 00:07:32,689 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-19
+2026-12-03 00:07:32,889 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-20
+2026-12-03 00:07:33,088 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-21
+2026-12-03 00:07:33,286 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-22
+2026-12-03 00:07:33,487 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-23
+2026-12-03 00:07:33,686 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-24
+2026-12-03 00:07:33,886 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-25
+2026-12-03 00:07:34,085 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-26
+2026-12-03 00:07:34,286 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-27
+2026-12-03 00:07:34,487 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-28
+2026-12-03 00:07:34,682 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-29
+2026-12-03 00:07:34,883 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-30
+2026-12-03 00:07:35,082 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-31
+2026-12-03 00:07:35,282 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-32
+2026-12-03 00:07:35,482 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-33
+2026-12-03 00:07:35,683 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-34
+2026-12-03 00:07:35,882 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-35
+2026-12-03 00:07:36,080 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-36
+2026-12-03 00:07:36,286 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-37
+2026-12-03 00:07:36,481 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-38
+2026-12-03 00:07:36,681 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-39
+2026-12-03 00:07:36,881 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-40
+2026-12-03 00:07:37,081 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-41
+2026-12-03 00:07:37,280 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-42
+2026-12-03 00:07:37,480 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-43
+2026-12-03 00:07:37,681 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-44
+2026-12-03 00:07:37,880 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-45
+2026-12-03 00:07:38,081 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-46
+2026-12-03 00:07:38,281 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-47
+2026-12-03 00:07:38,482 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-48
+2026-12-03 00:07:38,681 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-49
+2026-12-03 00:07:38,882 INFO o.a.j.t.JMeterThread: Thread started: Concurrent visitors 1-50
+2026-12-03 00:07:38,923 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = DESKTOP-MRP4F5P
+2026-12-03 00:07:38,935 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-12-03 00:07:38,938 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-12-03 00:07:38,938 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-12-03 00:07:38,939 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-12-03 00:07:38,939 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-12-03 00:07:39,287 INFO o.a.j.p.h.p.BaseParser: Created org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-03 00:07:39,288 INFO o.a.j.p.h.p.BaseParser: Created org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-03 00:07:39,289 INFO o.a.j.p.h.p.BaseParser: Created org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-03 00:07:39,290 INFO o.a.j.p.h.p.BaseParser: Created org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-03 00:07:39,290 INFO o.a.j.p.h.p.BaseParser: Created org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-03 00:07:39,290 INFO o.a.j.p.h.p.BaseParser: Created org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-03 00:07:39,290 INFO o.a.j.p.h.p.BaseParser: Created org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-03 00:07:39,290 INFO o.a.j.p.h.p.BaseParser: Created org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-03 00:07:39,290 INFO o.a.j.p.h.p.BaseParser: Created org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-03 00:07:39,291 INFO o.a.j.p.h.p.BaseParser: Created org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-03 00:07:39,291 INFO o.a.j.p.h.p.BaseParser: Created org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-03 00:07:39,291 INFO o.a.j.p.h.p.BaseParser: Created org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-03 00:07:39,291 INFO o.a.j.p.h.p.BaseParser: Created org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-03 00:07:39,292 INFO o.a.j.p.h.p.BaseParser: Created org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-03 00:07:39,292 INFO o.a.j.p.h.p.BaseParser: Created org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-03 00:07:39,292 INFO o.a.j.p.h.p.BaseParser: Created org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-03 00:07:39,982 INFO o.a.j.p.h.p.BaseParser: Created org.apache.jmeter.protocol.http.parser.CssParser
+2026-12-03 00:07:39,982 INFO o.a.j.p.h.p.BaseParser: Created org.apache.jmeter.protocol.http.parser.CssParser
+2026-12-03 00:07:39,983 INFO o.a.j.p.h.p.BaseParser: Created org.apache.jmeter.protocol.http.parser.CssParser
+2026-12-03 00:07:39,983 INFO o.a.j.p.h.p.BaseParser: Created org.apache.jmeter.protocol.http.parser.CssParser
+2026-12-03 00:07:39,983 INFO o.a.j.p.h.p.BaseParser: Created org.apache.jmeter.protocol.http.parser.CssParser
+2026-12-03 00:07:40,173 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:198] starting at token ' ' until [1:199] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 199.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,173 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:211] starting at token ' ' until [1:212] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 212.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,173 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:229] starting at token ' ' until [1:230] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 230.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,174 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:297] starting at token ' ' until [1:298] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 298.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,174 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:326] starting at token ' ' until [1:327] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 327.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,175 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:354] starting at token ' ' until [1:355] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 355.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,175 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:369] starting at token ' ' until [1:370] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 370.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,175 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:389] starting at token ' ' until [1:390] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 390.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,176 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:411] starting at token ' ' until [1:412] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 412.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,176 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:434] starting at token ' ' until [1:435] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 435.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,176 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:458] starting at token ' ' until [1:459] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 459.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,176 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:476] starting at token ' ' until [1:477] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 477.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,178 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:682] starting at token ' ' until [1:683] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 683.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,178 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:700] starting at token ' ' until [1:701] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 701.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,179 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:716] starting at token ' ' until [1:717] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 717.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,179 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:733] starting at token ' ' until [1:734] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 734.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,179 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:751] starting at token ' ' until [1:752] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 752.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,180 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:765] starting at token ' ' until [1:766] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 766.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,180 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:781] starting at token ' ' until [1:782] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 782.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,180 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:794] starting at token ' ' until [1:795] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 795.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,181 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:813] starting at token ' ' until [1:814] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 814.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,181 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:834] starting at token ' ' until [1:835] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 835.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,181 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:861] starting at token ' ' until [1:862] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 862.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,182 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:886] starting at token ' ' until [1:887] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 887.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,182 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:912] starting at token ' ' until [1:913] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 913.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,182 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:939] starting at token ' ' until [1:940] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 940.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,182 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:962] starting at token ' ' until [1:963] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 963.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,182 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:986] starting at token ' ' until [1:987] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 987.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,183 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:1011] starting at token ' ' until [1:1012] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 1012.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,183 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:1033] starting at token ' ' until [1:1034] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 1034.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,183 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:1053] starting at token ' ' until [1:1054] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 1054.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,183 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:1075] starting at token ' ' until [1:1076] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 1076.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,184 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:1096] starting at token ' ' until [1:1097] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 1097.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,184 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:1117] starting at token ' ' until [1:1118] to token '}' (based on com.helger.css.parser.ParseException: Encountered unexpected token: "}" "}"
+    at line 1, column 1118.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,244 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:2497] starting at token 'type' until [1:2634] to token '}' (based on com.helger.css.parser.ParseException: Encountered unexpected token: "=" "="
+    at line 1, column 2501.
+
+Was expecting one of:
+
+    "]"
+    <S>
+)
+2026-12-03 00:07:40,248 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:3566] starting at token 'where(' until [1:3612] to token '}' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ":not(" ":not("
+    at line 1, column 3572.
+
+Was expecting one of:
+
+    ")"
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,248 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:3640] starting at token ' ' until [1:3641] to token ';' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ";" ";"
+    at line 1, column 3641.
+
+Was expecting one of:
+
+    "+"
+    "-"
+    "["
+    "and"
+    "expression("
+    "from"
+    "inherit"
+    "not"
+    "only"
+    "or"
+    "to"
+    <ANGLE_DEG>
+    <ANGLE_GRAD>
+    <ANGLE_RAD>
+    <ANGLE_TURN>
+    <CH>
+    <DPCM>
+    <DPI>
+    <DPPX>
+    <EM>
+    <EX>
+    <FR>
+    <FREQ_HZ>
+    <FREQ_KHZ>
+    <FUNCTION>
+    <FUNCTION_CALC>
+    <HASH>
+    <IDENT>
+    <LENGTH_CM>
+    <LENGTH_IN>
+    <LENGTH_MM>
+    <LENGTH_PC>
+    <LENGTH_PT>
+    <LENGTH_Q>
+    <NUMBER>
+    <PERCENTAGE>
+    <PX>
+    <REM>
+    <S>
+    <STRING1>
+    <STRING2>
+    <TIME_MS>
+    <TIME_S>
+    <URANGE>
+    <URL>
+    <VH>
+    <VMAX>
+    <VMIN>
+    <VW>
+)
+2026-12-03 00:07:40,295 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:13547] starting at token 'width' until [1:13679] to token '}' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ">" ">"
+    at line 1, column 13552.
+
+Was expecting one of:
+
+    ")"
+    ":"
+    <S>
+)
+2026-12-03 00:07:40,296 WARN c.h.c.r.e.LoggingCSSParseErrorHandler: Browser compliant mode skipped CSS from [1:13688] starting at token 'width' until [1:13934] to token '}' (based on com.helger.css.parser.ParseException: Encountered unexpected token: ">" ">"
+    at line 1, column 13693.
+
+Was expecting one of:
+
+    ")"
+    ":"
+    <S>
+)
+2026-12-03 00:07:45,142 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-16
+2026-12-03 00:07:45,142 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-6
+2026-12-03 00:07:45,143 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-16
+2026-12-03 00:07:45,143 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-6
+2026-12-03 00:07:45,144 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-40
+2026-12-03 00:07:45,145 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-40
+2026-12-03 00:07:45,147 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-25
+2026-12-03 00:07:45,147 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-25
+2026-12-03 00:07:45,148 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-31
+2026-12-03 00:07:45,148 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-31
+2026-12-03 00:07:45,159 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-39
+2026-12-03 00:07:45,159 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-39
+2026-12-03 00:07:45,186 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-29
+2026-12-03 00:07:45,186 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-42
+2026-12-03 00:07:45,186 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-29
+2026-12-03 00:07:45,186 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-42
+2026-12-03 00:07:45,189 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-10
+2026-12-03 00:07:45,189 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-10
+2026-12-03 00:07:45,204 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-4
+2026-12-03 00:07:45,204 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-4
+2026-12-03 00:07:45,206 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-26
+2026-12-03 00:07:45,207 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-26
+2026-12-03 00:07:45,207 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-20
+2026-12-03 00:07:45,207 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-20
+2026-12-03 00:07:45,207 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-22
+2026-12-03 00:07:45,207 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-22
+2026-12-03 00:07:45,208 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-36
+2026-12-03 00:07:45,208 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-36
+2026-12-03 00:07:45,208 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-9
+2026-12-03 00:07:45,209 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-9
+2026-12-03 00:07:45,209 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-49
+2026-12-03 00:07:45,209 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-49
+2026-12-03 00:07:45,210 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-19
+2026-12-03 00:07:45,210 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-19
+2026-12-03 00:07:45,210 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-17
+2026-12-03 00:07:45,210 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-17
+2026-12-03 00:07:45,212 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-15
+2026-12-03 00:07:45,212 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-15
+2026-12-03 00:07:45,212 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-50
+2026-12-03 00:07:45,212 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-50
+2026-12-03 00:07:45,212 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-48
+2026-12-03 00:07:45,212 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-48
+2026-12-03 00:07:45,213 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-37
+2026-12-03 00:07:45,214 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-37
+2026-12-03 00:07:45,214 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-30
+2026-12-03 00:07:45,214 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-3
+2026-12-03 00:07:45,214 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-30
+2026-12-03 00:07:45,214 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-3
+2026-12-03 00:07:45,216 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-33
+2026-12-03 00:07:45,216 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-23
+2026-12-03 00:07:45,216 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-33
+2026-12-03 00:07:45,217 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-23
+2026-12-03 00:07:45,222 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-18
+2026-12-03 00:07:45,222 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-18
+2026-12-03 00:07:45,227 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-44
+2026-12-03 00:07:45,227 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-44
+2026-12-03 00:07:45,226 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-38
+2026-12-03 00:07:45,228 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-38
+2026-12-03 00:07:45,230 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-41
+2026-12-03 00:07:45,231 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-41
+2026-12-03 00:07:45,232 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-43
+2026-12-03 00:07:45,233 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-43
+2026-12-03 00:07:45,234 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-21
+2026-12-03 00:07:45,234 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-21
+2026-12-03 00:07:45,236 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-2
+2026-12-03 00:07:45,236 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-12
+2026-12-03 00:07:45,236 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-2
+2026-12-03 00:07:45,237 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-12
+2026-12-03 00:07:45,238 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-11
+2026-12-03 00:07:45,238 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-11
+2026-12-03 00:07:45,240 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-7
+2026-12-03 00:07:45,240 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-7
+2026-12-03 00:07:45,240 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-45
+2026-12-03 00:07:45,240 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-45
+2026-12-03 00:07:45,242 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-47
+2026-12-03 00:07:45,242 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-47
+2026-12-03 00:07:45,242 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-27
+2026-12-03 00:07:45,242 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-27
+2026-12-03 00:07:45,243 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-35
+2026-12-03 00:07:45,244 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-35
+2026-12-03 00:07:45,244 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-14
+2026-12-03 00:07:45,244 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-14
+2026-12-03 00:07:45,245 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-28
+2026-12-03 00:07:45,246 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-28
+2026-12-03 00:07:45,246 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-24
+2026-12-03 00:07:45,246 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-24
+2026-12-03 00:07:45,247 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-34
+2026-12-03 00:07:45,247 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-34
+2026-12-03 00:07:45,257 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-8
+2026-12-03 00:07:45,257 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-8
+2026-12-03 00:07:45,257 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-32
+2026-12-03 00:07:45,258 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-32
+2026-12-03 00:07:45,264 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-1
+2026-12-03 00:07:45,264 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-5
+2026-12-03 00:07:45,265 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-5
+2026-12-03 00:07:45,265 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-1
+2026-12-03 00:07:45,267 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-46
+2026-12-03 00:07:45,267 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-46
+2026-12-03 00:07:45,268 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent visitors 1-13
+2026-12-03 00:07:45,269 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent visitors 1-13
+2026-12-03 00:07:45,269 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-12-03 00:07:45,274 INFO o.a.j.r.Summariser: summary =    500 in 00:00:16 =   30.8/s Avg:   535 Min:   413 Max:   982 Err:     0 (0.00%)
+2026-12-03 00:07:45,276 INFO o.a.j.JMeter: Generating Dashboard
+2026-12-03 00:07:45,276 INFO o.a.j.r.d.ReportGenerator: Flushing result collector before report Generation
+2026-12-03 00:07:45,337 INFO o.a.j.r.p.NormalizerSampleConsumer: Using format, 'ms', to parse timeStamp field
+2026-12-03 00:07:45,750 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.AggregateConsumer#stopProducing(): beginDate produced 0 samples
+2026-12-03 00:07:45,751 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.AggregateConsumer#stopProducing(): endDate produced 0 samples
+2026-12-03 00:07:45,755 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.ApdexSummaryConsumer#stopProducing(): apdexSummary produced 0 samples
+2026-12-03 00:07:45,755 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.RequestsSummaryConsumer#stopProducing(): requestsSummary produced 0 samples
+2026-12-03 00:07:45,768 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.StatisticsSummaryConsumer#stopProducing(): statisticsSummary produced 0 samples
+2026-12-03 00:07:45,772 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.Top5ErrorsBySamplerConsumer#stopProducing(): top5ErrorsBySampler produced 0 samples
+2026-12-03 00:07:45,772 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.ErrorsSummaryConsumer#stopProducing(): errorsSummary produced 0 samples
+2026-12-03 00:07:45,773 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.HitsPerSecondGraphConsumer#stopProducing(): hitsPerSecond produced 0 samples
+2026-12-03 00:07:46,152 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.LatencyVSRequestGraphConsumer#stopProducing(): latencyVsRequest produced 0 samples
+2026-12-03 00:07:46,153 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.SyntheticResponseTimeDistributionGraphConsumer#stopProducing(): syntheticResponseTimeDistribution produced 0 samples
+2026-12-03 00:07:46,153 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.BytesThroughputGraphConsumer#stopProducing(): bytesThroughputOverTime produced 0 samples
+2026-12-03 00:07:46,154 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.CodesPerSecondGraphConsumer#stopProducing(): codesPerSecond produced 0 samples
+2026-12-03 00:07:46,421 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeVSRequestGraphConsumer#stopProducing(): responseTimeVsRequest produced 0 samples
+2026-12-03 00:07:46,425 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): startIntervalControlerFilter produced 17500 samples
+2026-12-03 00:07:46,425 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TotalTPSGraphConsumer#stopProducing(): totalTPS produced 0 samples
+2026-12-03 00:07:46,425 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ActiveThreadsGraphConsumer#stopProducing(): activeThreadsOverTime produced 0 samples
+2026-12-03 00:07:46,426 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TimeVSThreadGraphConsumer#stopProducing(): timeVsThreads produced 0 samples
+2026-12-03 00:07:46,430 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeDistributionGraphConsumer#stopProducing(): responseTimeDistribution produced 0 samples
+2026-12-03 00:07:46,431 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TransactionsPerSecondGraphConsumer#stopProducing(): transactionsPerSecond produced 0 samples
+2026-12-03 00:07:46,434 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimePercentilesGraphConsumer#stopProducing(): responseTimePercentiles produced 0 samples
+2026-12-03 00:07:46,475 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimePercentilesOverTimeGraphConsumer#stopProducing(): responseTimePercentilesOverTime produced 0 samples
+2026-12-03 00:07:46,477 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeOverTimeGraphConsumer#stopProducing(): responseTimesOverTime produced 0 samples
+2026-12-03 00:07:46,478 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ConnectTimeOverTimeGraphConsumer#stopProducing(): connectTimeOverTime produced 0 samples
+2026-12-03 00:07:46,478 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.LatencyOverTimeGraphConsumer#stopProducing(): latenciesOverTime produced 0 samples
+2026-12-03 00:07:46,478 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): nameFilter produced 37500 samples
+2026-12-03 00:07:46,479 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): dateRangeFilter produced 7500 samples
+2026-12-03 00:07:46,479 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.NormalizerSampleConsumer#stopProducing(): normalizer produced 2500 samples
+2026-12-03 00:07:46,480 INFO o.a.j.r.p.CsvFileSampleSource: produce(): 2500 samples produced in 1s 93 ms on channel 0
+2026-12-03 00:07:46,480 INFO o.a.j.r.d.ReportGenerator: Exporting data using exporter:'json' of className:'org.apache.jmeter.report.dashboard.JsonExporter'
+2026-12-03 00:07:46,696 INFO o.a.j.r.d.JsonExporter: Found data for consumer statisticsSummary in context
+2026-12-03 00:07:46,697 INFO o.a.j.r.d.JsonExporter: Creating statistics for overall
+2026-12-03 00:07:46,698 INFO o.a.j.r.d.JsonExporter: Creating statistics for other transactions
+2026-12-03 00:07:46,698 INFO o.a.j.r.d.JsonExporter: Checking output folder
+2026-12-03 00:07:46,699 INFO o.a.j.r.d.JsonExporter: Writing statistics JSON to D:\Food Ordering System\tests\evidence\automated\TC-19-local-2026-12-02T19-07-24.788Z-report\statistics.json
+2026-12-03 00:07:46,796 INFO o.a.j.r.d.ReportGenerator: Exporting data using exporter:'html' of className:'org.apache.jmeter.report.dashboard.HtmlTemplateExporter'
+2026-12-03 00:07:46,800 INFO o.a.j.r.d.HtmlTemplateExporter: Will generate dashboard in folder: D:\Food Ordering System\tests\evidence\automated\TC-19-local-2026-12-02T19-07-24.788Z-report
+2026-12-03 00:07:47,091 INFO o.a.j.r.d.HtmlTemplateExporter: Report will be generated in: D:\Food Ordering System\tests\evidence\automated\TC-19-local-2026-12-02T19-07-24.788Z-report, creating folder structure
+2026-12-03 00:07:47,099 INFO o.a.j.r.d.TemplateVisitor: Copying folder from 'D:\Tools\apache-jmeter-5.6.3\bin\report-template' to 'D:\Food Ordering System\tests\evidence\automated\TC-19-local-2026-12-02T19-07-24.788Z-report', got message: D:\Food Ordering System\tests\evidence\automated\TC-19-local-2026-12-02T19-07-24.788Z-report, found non empty folder with following content [D:\Food Ordering System\tests\evidence\automated\TC-19-local-2026-12-02T19-07-24.788Z-report\statistics.json], will be ignored
+2026-12-03 00:07:47,729 INFO o.a.j.JMeter: Dashboard generated
